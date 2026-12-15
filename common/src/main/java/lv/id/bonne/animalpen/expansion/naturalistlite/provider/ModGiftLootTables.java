@@ -1,4 +1,4 @@
-package lv.id.bonne.animalpen.expansion.naturalistlite.forge.provider.loottable;
+package lv.id.bonne.animalpen.expansion.naturalistlite.provider;
 
 
 import com.starfish_studios.naturalist.Naturalist;
@@ -13,7 +13,10 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 
-public class ForgeModGiftLootProvider implements LootTableSubProvider
+/**
+ * Gift loot tables used by egg interactions. Shared by loader data generators.
+ */
+public class ModGiftLootTables implements LootTableSubProvider
 {
     @Override
     public void generate(BiConsumer<ResourceLocation, LootTable.Builder> consumer)
