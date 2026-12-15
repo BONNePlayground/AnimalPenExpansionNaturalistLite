@@ -30,4 +30,11 @@ public class FabricModGiftLootProvider extends SimpleFabricLootTableSubProvider
     {
         new ModGiftLootTables().generate(consumer);
     }
+
+
+    @Override
+    public void run()
+    {
+        // Tables are written through generate.
+    }
 }
