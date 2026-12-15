@@ -11,9 +11,5 @@ dependencies {
     modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
 
     modCompileOnly "curse.maven:naturalist-627986:$rootProject.naturalist_lite_fabric_version"
-    // Naturalist renderers extend GeckoLib classes. Without GeckoLib here, Loom remaps Naturalist in this project
-    // without that class hierarchy, leaves inherited fields unmapped (f.e. field_4673 in SnakeRenderer), and the
-    // broken jar is shared with the fabric run through the loom cache.
-    modCompileOnly "software.bernie.geckolib:geckolib-fabric-$rootProject.geckolib_fabric_version"
     modCompileOnly "curse.maven:animal-pens-1206722:$rootProject.animal_pen_fabric_version"
 }

@@ -6,8 +6,7 @@
   "client": [
   ],
   "mixins": [
-    "MixinBear",
-    "MixinGiraffe"
+    "MixinBear"
   ],
   "injectors": {
     "defaultRequire": 1

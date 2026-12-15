@@ -1,16 +1,19 @@
 package lv.id.bonne.animalpen.expansion.naturalistlite.provider;
 
 
-import com.starfish_studios.naturalist.Naturalist;
-import com.starfish_studios.naturalist.core.registry.NaturalistRegistry;
+import com.crispytwig.naturalist.Naturalist;
+import com.crispytwig.naturalist.registry.NaturalistRegistry;
 import java.util.function.BiConsumer;
 
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 
@@ -22,33 +25,30 @@ public class ModGiftLootTables implements LootTableSubProvider
     @Override
     public void generate(BiConsumer<ResourceLocation, LootTable.Builder> consumer)
     {
-        consumer.accept(
-            ResourceLocation.tryBuild(Naturalist.MOD_ID, "animal_interactions/bucket/alligator_egg"),
-            LootTable.lootTable().withPool(LootPool.lootPool().
-                setRolls(ConstantValue.exactly(1)).
-                add(LootItem.lootTableItem(NaturalistRegistry.ALLIGATOR_EGG.get())))
-        );
+        // Egg collection with bucket.
+        single(consumer, "bucket/alligator_egg", NaturalistRegistry.ALLIGATOR_EGG.get(), ConstantValue.exactly(1));
+        single(consumer, "bucket/tortoise_egg", NaturalistRegistry.TORTOISE_EGG.get(), ConstantValue.exactly(1));
+        single(consumer, "bucket/duck_egg", NaturalistRegistry.DUCK_EGG.get(), ConstantValue.exactly(1));
+        single(consumer, "bucket/ostrich_egg", NaturalistRegistry.OSTRICH_EGG.get(), ConstantValue.exactly(1));
+        single(consumer, "bucket/snail_eggs", NaturalistRegistry.SNAIL_EGGS.get(), ConstantValue.exactly(1));
 
-        consumer.accept(
-            ResourceLocation.tryBuild(Naturalist.MOD_ID, "animal_interactions/bucket/tortoise_egg"),
-            LootTable.lootTable().withPool(LootPool.lootPool().
-                setRolls(ConstantValue.exactly(1)).
-                add(LootItem.lootTableItem(NaturalistRegistry.TORTOISE_EGG.get().asItem())))
-        );
-
-        consumer.accept(
-            ResourceLocation.tryBuild(Naturalist.MOD_ID, "animal_interactions/bucket/duck_egg"),
-            LootTable.lootTable().withPool(LootPool.lootPool().
-                setRolls(ConstantValue.exactly(1)).
-                add(LootItem.lootTableItem(NaturalistRegistry.DUCK_EGG.get())))
-        );
+        // Periodic snail slime drop.
+        single(consumer, "drop/snail_slime", Items.SLIME_BALL, ConstantValue.exactly(1));
 
         // Bear shearing.
+        single(consumer, "shear/bear_fur", NaturalistRegistry.FUR.get(), UniformGenerator.between(1, 3));
+    }
+
+
+    private static void single(BiConsumer<ResourceLocation, LootTable.Builder> consumer,
+        String path,
+        ItemLike item,
+        NumberProvider rolls)
+    {
         consumer.accept(
-            ResourceLocation.tryBuild(Naturalist.MOD_ID, "animal_interactions/shear/bear_fur"),
+            new ResourceLocation(Naturalist.MOD_ID, "animal_interactions/" + path),
             LootTable.lootTable().withPool(LootPool.lootPool().
-                setRolls(UniformGenerator.between(1, 3)).
-                add(LootItem.lootTableItem(NaturalistRegistry.FUR.get())))
-        );
+                setRolls(rolls).
+                add(LootItem.lootTableItem(item))));
     }
 }

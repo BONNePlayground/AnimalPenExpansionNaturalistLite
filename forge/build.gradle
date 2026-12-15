@@ -51,10 +51,8 @@ dependencies {
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
 
     modImplementation "curse.maven:naturalist-627986:$rootProject.naturalist_lite_forge_version"
-    modImplementation "software.bernie.geckolib:geckolib-forge-$rootProject.geckolib_forge_version"
     modImplementation "maven.modrinth:midnightlib:${rootProject.midnightlib_forge_version}-forge"
 
-    runtimeOnly "com.eliotlash.mclib:mclib:20"
     runtimeOnly "com.google.code.gson:gson:2.10"
     runtimeOnly "it.unimi.dsi:fastutil:8.5.9"
 
