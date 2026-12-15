@@ -1,12 +1,11 @@
 {
   "required": true,
   "package": "lv.id.bonne.animalpen.expansion.naturalistlite.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
   "client": [
   ],
   "mixins": [
-    "EntityAccessor",
     "MixinBear"
   ],
   "injectors": {

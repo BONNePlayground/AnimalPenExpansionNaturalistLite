@@ -1,21 +1,23 @@
 package lv.id.bonne.animalpen.expansion.naturalistlite.functions;
 
 
-import com.crispytwig.naturalist.server.entity.mob.Snail;
+import com.crispytwig.naturalist.world.entity.animal.snail.Snail;
 
 import lv.id.bonne.animalpen.AnimalPen;
 import lv.id.bonne.animalpen.interaction.value.Value;
 import lv.id.bonne.animalpen.items.component.StoredMob;
 import lv.id.bonne.animalpen.processing.function.api.EntityFunction;
 import lv.id.bonne.animalpen.registries.AnimalPenDataComponentRegistry;
+import lv.id.bonne.animalpen.util.AnimalPenVariantHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 
 
@@ -32,7 +34,7 @@ public class SnailChangeColor implements EntityFunction
         String dataKey,
         Value dataValue)
     {
-        return this.changeSheepColor(itemConsumed, mob, componentHolder);
+        return this.changeSnailColor(itemConsumed, mob, componentHolder);
     }
 
 
@@ -48,13 +50,13 @@ public class SnailChangeColor implements EntityFunction
         String dataKey,
         Value dataValue)
     {
-        return this.changeSheepColor(itemConsumed, mob, componentHolder);
+        return this.changeSnailColor(itemConsumed, mob, componentHolder);
     }
 
 
-    private boolean changeSheepColor(ItemStack itemConsumed, Mob mob, ItemStack componentHolder)
+    private boolean changeSnailColor(ItemStack itemConsumed, Mob mob, ItemStack componentHolder)
     {
-        if (mob instanceof Snail snail && itemConsumed.getItem() instanceof DyeItem dye)
+        if (mob instanceof Snail snail && itemConsumed.is(ItemTags.DYES) && itemConsumed.has(DataComponents.DYE))
         {
             StoredMob storedMob = componentHolder.get(AnimalPenDataComponentRegistry.MOB_COMPONENT.get());
 
@@ -64,13 +66,9 @@ public class SnailChangeColor implements EntityFunction
                 return false;
             }
 
-            snail.setColor(dye.getDyeColor());
+            snail.setColor(itemConsumed.get(DataComponents.DYE));
 
-            CompoundTag animalTag = new CompoundTag();
-            mob.saveWithoutId(animalTag);
-
-            animalTag.remove("UUID");
-            animalTag.remove("Pos");
+            CompoundTag animalTag = AnimalPenVariantHelper.saveMob(mob);
 
             componentHolder.set(AnimalPenDataComponentRegistry.MOB_COMPONENT.get(),
                 StoredMob.of(storedMob.entityType(), animalTag));

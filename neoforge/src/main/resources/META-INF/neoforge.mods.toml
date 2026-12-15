@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[2,)"
+loaderVersion = "${neoforge_loader_version_range}"
 #issueTrackerURL = ""
 license = "GNU GPL 3.0"
 
@@ -16,35 +16,28 @@ logoFile = "icon.png"
 [[dependencies.animal_pen_expansion_naturalist_lite]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21,)"
+versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.animal_pen_expansion_naturalist_lite]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.1,)"
+versionRange = "${minecraft_version_range}"
 ordering = "NONE"
-side = "BOTH"
-
-[[dependencies.animal_pen_expansion_naturalist_lite]]
-modId = "architectury"
-type = "required"
-versionRange = "[13.0.8,)"
-ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.animal_pen_expansion_naturalist_lite]]
 modId = "animal_pen"
 mandatory = true
-versionRange = "[2.5.0,)"
+versionRange = "[2.6.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.animal_pen_expansion_naturalist_lite]]
 modId = "naturalist"
 mandatory = true
-versionRange = "[2.0.0,)"
+versionRange = "[2.0.7,3.0.0)"
 ordering = "AFTER"
 side = "BOTH"
 

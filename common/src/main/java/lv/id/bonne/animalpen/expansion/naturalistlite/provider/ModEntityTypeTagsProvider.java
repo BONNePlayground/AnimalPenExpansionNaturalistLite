@@ -3,8 +3,7 @@
 //
 
 
-package lv.id.bonne.animalpen.expansion.naturalistlite.neoforge.provider;
-
+package lv.id.bonne.animalpen.expansion.naturalistlite.provider;
 
 
 import com.crispytwig.naturalist.registry.NaturalistEntityTypes;
@@ -26,6 +25,7 @@ public interface ModEntityTypeTagsProvider
         this.modTag(AnimalPenTags.ANIMAL_CAGE_PICKABLE).
             add(NaturalistEntityTypes.SNAIL.get()).
             add(NaturalistEntityTypes.BEAR.get()).
+            add(NaturalistEntityTypes.BLACK_BEAR.get()).
             add(NaturalistEntityTypes.SNAKE.get()).
             add(NaturalistEntityTypes.DEER.get()).
             add(NaturalistEntityTypes.CATERPILLAR.get()).
@@ -41,7 +41,6 @@ public interface ModEntityTypeTagsProvider
             add(NaturalistEntityTypes.DUCK.get()).
             add(NaturalistEntityTypes.TORTOISE.get()).
             add(NaturalistEntityTypes.ANT.get()).
-            add(NaturalistEntityTypes.BLACK_BEAR.get()).
             add(NaturalistEntityTypes.CAPYBARA.get()).
             add(NaturalistEntityTypes.CRAB.get()).
             add(NaturalistEntityTypes.GIANT_ISOPOD.get()).

@@ -16,18 +16,21 @@
     ],
     "client": [
       "lv.id.bonne.animalpen.expansion.naturalistlite.fabric.client.NaturalistLiteExpansionFabricClient"
+    ],
+    "fabric-datagen": [
+      "lv.id.bonne.animalpen.expansion.naturalistlite.fabric.provider.NaturalistLiteFabricDataGen"
     ]
   },
   "mixins": [
     "animal_pen_expansion_naturalist_lite.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.10",
-    "minecraft": "~1.21.1",
-    "java": ">=21"
-    ,"architectury": ">=13.0.11"
-    ,"animal_pen": ">=2.5.0"
-    ,"naturalist": [">=2.0.0", "<3.0.0"]
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}",
+    "animal_pen": ">=2.6.0",
+    "naturalist": ">=2.0.7 <3.0.0"
   },
   "suggests": {
     "another-mod": "*"

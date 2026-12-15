@@ -1,22 +1,15 @@
 plugins {
-    id 'com.gradleup.shadow'
+    id 'multiloader-loader'
+    id 'net.fabricmc.fabric-loom'
 }
 
-architectury {
-    platformSetupLoomIde()
-    fabric()
-}
-
-loom {
-    runs {
-        client {
-            client()
-            programArg("--username=Dev")
-        }
-    }
-}
-
+// Dev-only code (the `/naturalist_debug` command) lives in its own source set. Only `main` is packed into
+// the jar, so nothing from `src/debug` is ever published.
 sourceSets {
+    debug {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
     main {
         resources {
             srcDir '../common/src/main/generated'
@@ -25,61 +18,66 @@ sourceSets {
     }
 }
 
-configurations {
-    common
-    shadowBundle
-    compileClasspath.extendsFrom common
-    runtimeClasspath.extendsFrom common
-    developmentFabric.extendsFrom common
-}
-
-configurations.configureEach {
-    resolutionStrategy.force "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
-}
-
 dependencies {
-    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
-    modImplementation ("dev.architectury:architectury-fabric:$rootProject.architectury_api_version")
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
-    common(project(path: ':common', configuration: 'namedElements')) { transitive false }
-    shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
-
-    modImplementation("curse.maven:naturalist-627986:$rootProject.naturalist_lite_fabric_version") {
-        exclude(group: "net.fabricmc", module: "fabric-api")
-        exclude(group: "net.fabricmc", module: "fabric-loader")
-    }
-    modImplementation ("curse.maven:animal-pens-1206722:$rootProject.animal_pen_fabric_version") {
-        exclude(group: "net.fabricmc", module: "fabric-api")
-        exclude(group: "net.fabricmc", module: "fabric-loader")
-    }
-
-    modImplementation ("software.bernie.geckolib:geckolib-fabric-$rootProject.geckolib_fabric_version") {
-        exclude(group: "net.fabricmc", module: "fabric-api")
-        exclude(group: "net.fabricmc", module: "fabric-loader")
-    }
-
-    modImplementation ("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_fabric_version}") {
-        exclude(group: "net.fabricmc", module: "fabric-api")
-        exclude(group: "net.fabricmc", module: "fabric-loader")
-    }
-
-    modImplementation "maven.modrinth:midnightlib:${rootProject.midnightlib_fabric_version}-fabric"
+    implementation "curse.maven:naturalist-627986:${naturalist_lite_fabric_version}"
+    implementation "curse.maven:animal-pens-1206722:${animal_pen_fabric_version}"
 }
 
-processResources {
-    inputs.property 'version', project.version
-
-    filesMatching('fabric.mod.json') {
-        expand version: project.version
+// Data generation: `gradlew :fabric:runDatagen`, writes into common/src/main/generated.
+fabricApi {
+    configureDataGeneration {
+        modId = mod_id
+        outputDirectory = file("../common/src/main/generated")
     }
 }
 
-shadowJar {
-    configurations = [project.configurations.shadowBundle]
-    archiveClassifier = 'dev-shadow'
+loom {
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        "${mod_id}_debug" {
+            sourceSet sourceSets.debug
+        }
+    }
+
+    runs {
+        client {
+            client()
+            setConfigName('Fabric Client')
+            ideConfigGenerated(true)
+            runDir('run/client')
+            programArg("--username=Dev")
+            // Adds the debug source set, so `/naturalist_debug` is available in dev runs.
+            source sourceSets.debug
+        }
+        server {
+            server()
+            setConfigName('Fabric Server')
+            ideConfigGenerated(true)
+            runDir("run/server")
+        }
+    }
 }
 
-remapJar {
-    input.set shadowJar.archiveFile
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
+    configurations.named("$variant") {
+        attributes {
+            attribute(loaderAttribute, 'fabric')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named("$variant") {
+            attributes {
+                attribute(loaderAttribute, 'fabric')
+            }
+        }
+    }
 }
