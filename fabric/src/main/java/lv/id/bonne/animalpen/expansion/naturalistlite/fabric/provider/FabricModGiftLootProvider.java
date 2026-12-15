@@ -12,7 +12,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 
 
 /**
- * Writes gift loot tables used by egg interactions.
+ * Writes gift loot tables used by animal interactions.
  */
 public class FabricModGiftLootProvider extends SimpleFabricLootTableProvider
 {

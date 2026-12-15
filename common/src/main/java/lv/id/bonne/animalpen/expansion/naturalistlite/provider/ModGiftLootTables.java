@@ -11,10 +11,11 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 
 /**
- * Gift loot tables used by egg interactions. Shared by loader data generators.
+ * Gift loot tables used by animal interactions. Shared by loader data generators.
  */
 public class ModGiftLootTables implements LootTableSubProvider
 {
@@ -40,6 +41,14 @@ public class ModGiftLootTables implements LootTableSubProvider
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(NaturalistRegistry.DUCK_EGG.get())))
+        );
+
+        // Bear shearing.
+        consumer.accept(
+            ResourceLocation.tryBuild(Naturalist.MOD_ID, "animal_interactions/shear/bear_fur"),
+            LootTable.lootTable().withPool(LootPool.lootPool().
+                setRolls(UniformGenerator.between(1, 3)).
+                add(LootItem.lootTableItem(NaturalistRegistry.FUR.get())))
         );
     }
 }
