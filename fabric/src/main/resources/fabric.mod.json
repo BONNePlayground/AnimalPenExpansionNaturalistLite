@@ -13,6 +13,9 @@
   "entrypoints": {
     "main": [
       "lv.id.bonne.animalpen.expansion.naturalistlite.fabric.NaturalistLiteExpansionFabric"
+    ],
+    "fabric-datagen": [
+      "lv.id.bonne.animalpen.expansion.naturalistlite.fabric.provider.NaturalistLiteFabricDataGen"
     ]
   },
   "mixins": [
@@ -24,7 +27,7 @@
     "java": ">=17"
     ,"architectury": ">=4.12.94"
     ,"fabric-api": "*"
-    ,"animal_pen": ">=2.3.0"
+    ,"animal_pen": ">=2.6.0"
     ,"naturalist": ">=1.1.1"
   },
   "suggests": {

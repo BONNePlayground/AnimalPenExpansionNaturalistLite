@@ -13,6 +13,16 @@ loom {
             client()
             programArg("--username=Dev")
         }
+
+        // Data generation: `gradlew :fabric:runDatagen`, writes into common/src/main/generated.
+        datagen {
+            inherit server
+            name "Data Generation"
+            vmArg "-Dfabric-api.datagen"
+            vmArg "-Dfabric-api.datagen.output-dir=${file('../common/src/main/generated')}"
+            vmArg "-Dfabric-api.datagen.modid=animal_pen_expansion_naturalist_lite"
+            runDir "build/datagen"
+        }
     }
 }
 

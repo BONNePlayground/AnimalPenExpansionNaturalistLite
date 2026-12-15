@@ -6,19 +6,6 @@ loom {
     forge {
         mixinConfig "animal_pen_expansion_naturalist_lite.mixins.json"
     }
-
-    runs {
-        dataGen {
-            data()
-            programArg("--mod")
-            programArg("animal_pen_expansion_naturalist_lite")
-            programArg("--server")
-            programArg("--output")
-            programArg(file('../common/src/main/generated/').absolutePath)
-            programArg("--existing")
-            programArg(file('../common/src/main/resources/').absolutePath)
-        }
-    }
 }
 
 architectury {
