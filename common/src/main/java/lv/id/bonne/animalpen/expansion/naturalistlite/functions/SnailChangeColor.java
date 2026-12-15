@@ -1,7 +1,7 @@
 package lv.id.bonne.animalpen.expansion.naturalistlite.functions;
 
 
-import com.crispytwig.naturalist.server.entity.mob.Snail;
+import com.crispytwig.naturalist.world.entity.animal.snail.Snail;
 
 import lv.id.bonne.animalpen.AnimalPen;
 import lv.id.bonne.animalpen.interaction.value.Value;
@@ -32,7 +32,7 @@ public class SnailChangeColor implements EntityFunction
         String dataKey,
         Value dataValue)
     {
-        return this.changeSheepColor(itemConsumed, mob, componentHolder);
+        return this.changeSnailColor(itemConsumed, mob, componentHolder);
     }
 
 
@@ -48,11 +48,11 @@ public class SnailChangeColor implements EntityFunction
         String dataKey,
         Value dataValue)
     {
-        return this.changeSheepColor(itemConsumed, mob, componentHolder);
+        return this.changeSnailColor(itemConsumed, mob, componentHolder);
     }
 
 
-    private boolean changeSheepColor(ItemStack itemConsumed, Mob mob, ItemStack componentHolder)
+    private boolean changeSnailColor(ItemStack itemConsumed, Mob mob, ItemStack componentHolder)
     {
         if (mob instanceof Snail snail && itemConsumed.getItem() instanceof DyeItem dye)
         {

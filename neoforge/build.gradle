@@ -40,20 +40,6 @@ repositories {
     }
 }
 
-loom {
-    runs {
-        dataGen {
-            data()
-            programArg("--mod")
-            programArg("animal_pen_expansion_naturalist_lite")
-            programArg("--server")
-            programArg("--output")
-            programArg(file('../common/src/main/generated/').absolutePath)
-            programArg("--existing")
-            programArg(file('../common/src/main/resources/').absolutePath)
-        }
-    }
-}
 
 dependencies {
     neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
@@ -64,7 +50,6 @@ dependencies {
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
 
     modImplementation "curse.maven:naturalist-627986:$rootProject.naturalist_lite_neoforge_version"
-    modRuntimeOnly "curse.maven:geckolib-388172:7707149"
 
     modImplementation "curse.maven:animal-pens-1206722:$rootProject.animal_pen_neoforge_version"
 }

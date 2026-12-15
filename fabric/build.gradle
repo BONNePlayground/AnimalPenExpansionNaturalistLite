@@ -7,11 +7,41 @@ architectury {
     fabric()
 }
 
+// Dev-only code (the `/naturalist_debug` command) lives in its own source set. Only `main` is packed into
+// remapJar, so nothing from `src/debug` is ever published.
+sourceSets {
+    debug {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 loom {
+    mods {
+        animal_pen_expansion_naturalist_lite {
+            sourceSet sourceSets.main
+        }
+        animal_pen_expansion_naturalist_lite_debug {
+            sourceSet sourceSets.debug
+        }
+    }
+
     runs {
         client {
             client()
             programArg("--username=Dev")
+            // Adds the debug source set, so `/naturalist_debug` is available in dev runs.
+            source sourceSets.debug
+        }
+
+        // Data generation: `gradlew :fabric:runDatagen`, writes into common/src/main/generated.
+        datagen {
+            inherit server
+            name "Data Generation"
+            vmArg "-Dfabric-api.datagen"
+            vmArg "-Dfabric-api.datagen.output-dir=${file('../common/src/main/generated')}"
+            vmArg "-Dfabric-api.datagen.modid=animal_pen_expansion_naturalist_lite"
+            runDir "build/datagen"
         }
     }
 }
@@ -46,21 +76,16 @@ dependencies {
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 
     modImplementation("curse.maven:naturalist-627986:$rootProject.naturalist_lite_fabric_version") {
-        exclude(group: "net.fabricmc", module: "fabric-api")
+        exclude(group: "net.fabricmc.fabric-api")
         exclude(group: "net.fabricmc", module: "fabric-loader")
     }
     modImplementation ("curse.maven:animal-pens-1206722:$rootProject.animal_pen_fabric_version") {
-        exclude(group: "net.fabricmc", module: "fabric-api")
-        exclude(group: "net.fabricmc", module: "fabric-loader")
-    }
-
-    modImplementation ("software.bernie.geckolib:geckolib-fabric-$rootProject.geckolib_fabric_version") {
-        exclude(group: "net.fabricmc", module: "fabric-api")
+        exclude(group: "net.fabricmc.fabric-api")
         exclude(group: "net.fabricmc", module: "fabric-loader")
     }
 
     modImplementation ("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_fabric_version}") {
-        exclude(group: "net.fabricmc", module: "fabric-api")
+        exclude(group: "net.fabricmc.fabric-api")
         exclude(group: "net.fabricmc", module: "fabric-loader")
     }
 

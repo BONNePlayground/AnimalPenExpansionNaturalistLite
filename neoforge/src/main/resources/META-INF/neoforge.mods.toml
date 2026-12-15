@@ -37,14 +37,14 @@ side = "BOTH"
 [[dependencies.animal_pen_expansion_naturalist_lite]]
 modId = "animal_pen"
 mandatory = true
-versionRange = "[2.5.0,)"
+versionRange = "[2.6.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.animal_pen_expansion_naturalist_lite]]
 modId = "naturalist"
 mandatory = true
-versionRange = "[2.0.0,)"
+versionRange = "[2.0.7,3.0.0)"
 ordering = "AFTER"
 side = "BOTH"
 
