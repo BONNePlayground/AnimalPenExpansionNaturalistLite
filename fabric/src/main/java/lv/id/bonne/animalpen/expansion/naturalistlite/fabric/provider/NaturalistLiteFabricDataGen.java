@@ -17,6 +17,7 @@ public class NaturalistLiteFabricDataGen implements DataGeneratorEntrypoint
     {
         fabricDataGenerator.addProvider(ModAnimalInteractionProvider::new);
         fabricDataGenerator.addProvider(FabricModEntityTypeTagProvider::new);
+        fabricDataGenerator.addProvider(FabricModGiftLootProvider::new);
 
         NaturalistLiteFabricDataGen.exitWhenFinished();
     }
