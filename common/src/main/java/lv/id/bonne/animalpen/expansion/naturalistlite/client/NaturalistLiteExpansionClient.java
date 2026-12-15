@@ -23,6 +23,8 @@ import com.crispytwig.naturalist.world.entity.animal.vulture.Vulture;
 import com.crispytwig.naturalist.world.entity.animal.whale.Whale;
 
 import lv.id.bonne.animalpen.registries.AnimalPenMobAnimationsRegistry;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Pose;
 
 
 /**
@@ -43,7 +45,16 @@ public class NaturalistLiteExpansionClient
         AnimalPenMobAnimationsRegistry.AVIARY_ANIMATIONS.put(NaturalistEntityTypes.DRAGONFLY.get(),
             mob -> { if (mob instanceof Dragonfly animal) animal.flyAnimationState.animateWhen(true, 0); });
         AnimalPenMobAnimationsRegistry.AVIARY_ANIMATIONS.put(NaturalistEntityTypes.DUCK.get(),
-            mob -> { if (mob instanceof Duck animal) animal.flapAnimationState.animateWhen(true, 0); });
+            mob ->
+            {
+                if (mob instanceof Duck animal)
+                {
+                    animal.setOnGround(true);
+                    animal.flapAnimationState.stop();
+                    animal.idleAnimationState.animateWhen(true, animal.tickCount);
+                }
+            });
+        AnimalPenMobAnimationsRegistry.AVIARY_OFFSETS.put(NaturalistEntityTypes.DUCK.get(), -4f / 16f);
         AnimalPenMobAnimationsRegistry.AVIARY_ANIMATIONS.put(NaturalistEntityTypes.BIRD.get(),
             mob -> { if (mob instanceof Bird animal) animal.flyAnimationState.animateWhen(true, 0); });
 
@@ -60,19 +71,68 @@ public class NaturalistLiteExpansionClient
             mob -> { if (mob instanceof Blobfish fish) fish.swimAnimationState.animateWhen(true, 0); });
         AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(NaturalistEntityTypes.PIRANHA.get(),
             mob -> { if (mob instanceof Piranha fish) fish.swimAnimationState.animateWhen(true, 0); });
+
         AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(NaturalistEntityTypes.CLAM.get(),
-            mob -> { if (mob instanceof Clam fish) fish.idleOpenAnimationState.animateWhen(true, 0); });
+            mob ->
+            {
+                if (mob instanceof Clam animal)
+                {
+                    NaturalistLiteExpansionClient.standOnAquariumFloor(animal);
+                    animal.idleOpenAnimationState.animateWhen(true, animal.tickCount);
+                }
+            });
         AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(NaturalistEntityTypes.CRAB.get(),
-            mob -> { if (mob instanceof Crab fish) fish.walkAnimationState.animateWhen(true, 0); });
+            mob ->
+            {
+                if (mob instanceof Crab animal)
+                {
+                    NaturalistLiteExpansionClient.standOnAquariumFloor(animal);
+                    animal.walkAnimationState.stop();
+                    animal.idleAnimationState.animateWhen(true, animal.tickCount);
+                }
+            });
         AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(NaturalistEntityTypes.GIANT_ISOPOD.get(),
-            mob -> { if (mob instanceof GiantIsopod fish) fish.swimAnimationState.animateWhen(true, 0); });
+            mob ->
+            {
+                if (mob instanceof GiantIsopod animal)
+                {
+                    NaturalistLiteExpansionClient.standOnAquariumFloor(animal);
+                    animal.swimAnimationState.stop();
+                    animal.walkAnimationState.stop();
+                    animal.idleAnimationState.animateWhen(true, animal.tickCount);
+                }
+            });
+        AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(NaturalistEntityTypes.STARFISH.get(),
+            mob ->
+            {
+                if (mob instanceof Starfish animal)
+                {
+                    NaturalistLiteExpansionClient.standOnAquariumFloor(animal);
+                    animal.idleAnimationState.animateWhen(true, animal.tickCount);
+                }
+            });
+
+        AnimalPenMobAnimationsRegistry.AQUARIUM_OFFSETS.put(NaturalistEntityTypes.CLAM.get(), -8f / 16f);
+        AnimalPenMobAnimationsRegistry.AQUARIUM_OFFSETS.put(NaturalistEntityTypes.CRAB.get(), -8f / 16f);
+        AnimalPenMobAnimationsRegistry.AQUARIUM_OFFSETS.put(NaturalistEntityTypes.GIANT_ISOPOD.get(), -8f / 16f);
+        AnimalPenMobAnimationsRegistry.AQUARIUM_OFFSETS.put(NaturalistEntityTypes.STARFISH.get(), -8f / 16f);
+
         AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(NaturalistEntityTypes.GREAT_WHITE_SHARK.get(),
             mob -> { if (mob instanceof GreatWhiteShark fish) fish.swimAnimationState.animateWhen(true, 0); });
         AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(NaturalistEntityTypes.JELLYFISH.get(),
             mob -> { if (mob instanceof Jellyfish fish) fish.swimAnimationState.animateWhen(true, 0); });
-        AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(NaturalistEntityTypes.STARFISH.get(),
-            mob -> { if (mob instanceof Starfish fish) fish.idleAnimationState.animateWhen(true, 0); });
         AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(NaturalistEntityTypes.WHALE.get(),
             mob -> { if (mob instanceof Whale fish) fish.swimAnimationState.animateWhen(true, 0); });
+    }
+
+
+    /**
+     * The aquarium renderer poses every mob as swimming. Floor dwellers stand instead.
+     */
+    private static void standOnAquariumFloor(Mob mob)
+    {
+        mob.setPose(Pose.STANDING);
+        mob.setSwimming(false);
+        mob.setOnGround(true);
     }
 }
