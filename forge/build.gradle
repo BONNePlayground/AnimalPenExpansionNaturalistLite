@@ -6,19 +6,6 @@ loom {
     forge {
         mixinConfig "animal_pen_expansion_naturalist_lite.mixins.json"
     }
-
-    runs {
-        dataGen {
-            data()
-            programArg("--mod")
-            programArg("animal_pen_expansion_naturalist_lite")
-            programArg("--server")
-            programArg("--output")
-            programArg(file('../common/src/main/generated/').absolutePath)
-            programArg("--existing")
-            programArg(file('../common/src/main/resources/').absolutePath)
-        }
-    }
 }
 
 architectury {
@@ -64,6 +51,10 @@ dependencies {
     modImplementation "software.bernie.geckolib:geckolib-forge-$rootProject.geckolib_forge_version"
 
     modImplementation "curse.maven:animal-pens-1206722:$rootProject.animal_pen_forge_version"
+
+    // Animal Pen 2.6.0 mixins use MixinExtras (@Local). It is jar-in-jar inside Animal Pen, which dev runs may not
+    // load, so add it to the dev runtime here. Not bundled into this mod.
+    implementation "io.github.llamalad7:mixinextras-forge:0.5.4"
 }
 
 processResources {
