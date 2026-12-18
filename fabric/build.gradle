@@ -1,5 +1,7 @@
 plugins {
     id 'com.github.johnrengelman.shadow'
+    id 'com.modrinth.minotaur'
+    id 'net.darkhax.curseforgegradle'
 }
 
 architectury {
@@ -115,4 +117,54 @@ shadowJar {
 
 remapJar {
     input.set shadowJar.archiveFile
+}
+
+// ---------------------------------------------------------------------
+// Section: Publishing
+// `gradlew modrinth` and `gradlew curseforge` upload the jar; they need MODRINTH_TOKEN and CURSEFORGE_TOKEN.
+// ---------------------------------------------------------------------
+
+modrinth {
+    token = System.getenv("MODRINTH_TOKEN")
+    projectId = "animal-pens-expansion-naturalist"
+    versionNumber = "${mod_version}-${minecraft_version}+Fabric"
+    versionName = "${mod_version}-${minecraft_version}-Fabric"
+    versionType = "release"
+    uploadFile = remapJar
+    gameVersions = ["1.19.2"]
+    loaders = ["fabric"]
+    dependencies {
+        required.project "animalpens"
+        required.project "naturalist"
+        required.project "architectury-api"
+        required.project "fabric-api"
+    }
+    changelog = rootProject.file("CHANGELOG_LATEST.md").text
+
+    syncBodyFrom = rootProject.file("README.md").text
+    tasks.modrinth.dependsOn(tasks.modrinthSyncBody)
+    tasks.modrinth.dependsOn(remapJar)
+}
+
+tasks.register('curseforge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
+    dependsOn(remapJar)
+    apiToken = System.getenv("CURSEFORGE_TOKEN")
+
+    def mainFile = upload(1521977, remapJar)
+
+    mainFile.displayName = "${archives_name}-fabric-${minecraft_version}-${mod_version}"
+    mainFile.changelog = rootProject.file("CHANGELOG_LATEST.md").text
+    mainFile.changelogType = 'markdown'
+    mainFile.releaseType = 'release'
+
+    mainFile.addGameVersion("1.19.2")
+    mainFile.addModLoader("Fabric")
+    mainFile.addJavaVersion("Java 17")
+    mainFile.addEnvironment("Server", "Client")
+
+    // Required dependencies
+    mainFile.addRequirement("animal-pens")
+    mainFile.addRequirement("naturalist")
+    mainFile.addRequirement("architectury-api")
+    mainFile.addRequirement("fabric-api")
 }

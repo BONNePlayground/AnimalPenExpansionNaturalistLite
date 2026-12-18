@@ -1,5 +1,8 @@
 plugins {
     id 'com.github.johnrengelman.shadow'
+    id 'com.modrinth.minotaur'
+    id 'net.darkhax.curseforgegradle'
+    id 'com.github.breadmoirai.github-release'
 }
 
 loom {
@@ -108,3 +111,69 @@ tasks.register("generateDatapack", Zip) {
 }
 
 tasks.named("build") { dependsOn("generateDatapack") }
+
+// ---------------------------------------------------------------------
+// Section: Publishing
+// `gradlew modrinth` and `gradlew curseforge` upload the jar; they need MODRINTH_TOKEN and CURSEFORGE_TOKEN.
+// `gradlew githubRelease` uploads the datapack to a GitHub release; it needs GITHUB_TOKEN.
+// ---------------------------------------------------------------------
+
+modrinth {
+    token = System.getenv("MODRINTH_TOKEN")
+    projectId = "animal-pens-expansion-naturalist"
+    versionNumber = "${mod_version}-${minecraft_version}+Forge"
+    versionName = "${mod_version}-${minecraft_version}-Forge"
+    versionType = "release"
+    uploadFile = remapJar
+    gameVersions = ["1.19.2"]
+    loaders = ["forge"]
+    dependencies {
+        required.project "animalpens"
+        required.project "naturalist"
+        required.project "architectury-api"
+    }
+    changelog = rootProject.file("CHANGELOG_LATEST.md").text
+    tasks.modrinth.dependsOn(remapJar)
+}
+
+tasks.register('curseforge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
+    dependsOn(remapJar)
+    apiToken = System.getenv("CURSEFORGE_TOKEN")
+
+    def mainFile = upload(1521977, remapJar)
+
+    mainFile.displayName = "${archives_name}-forge-${minecraft_version}-${mod_version}"
+    mainFile.changelog = rootProject.file("CHANGELOG_LATEST.md").text
+    mainFile.changelogType = 'markdown'
+    mainFile.releaseType = 'release'
+
+    mainFile.addGameVersion("1.19.2")
+    mainFile.addModLoader("Forge")
+    mainFile.addJavaVersion("Java 17")
+    mainFile.addEnvironment("Server", "Client")
+
+    // Required dependencies
+    mainFile.addRequirement("animal-pens")
+    mainFile.addRequirement("naturalist")
+    mainFile.addRequirement("architectury-api")
+}
+
+// One release per Minecraft version: the datapack is the same for both loaders.
+githubRelease {
+    token = System.getenv("GITHUB_TOKEN") ?: ""
+    owner = "BONNePlayground"
+    repo = "AnimalPenExpansionNaturalistLite"
+    tagName = "${mod_version}-${minecraft_version}"
+    targetCommitish = "1.19.2"
+    releaseName = "${mod_version} (${minecraft_version})"
+    body = rootProject.file("CHANGELOG_LATEST.md").text
+    draft = false
+    prerelease = false
+    allowUploadToExisting = false
+    overwrite = false
+    releaseAssets(tasks.named('generateDatapack').map { it.archiveFile })
+}
+
+tasks.named('githubRelease') {
+    dependsOn(tasks.named('generateDatapack'))
+}
